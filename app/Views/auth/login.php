@@ -2,7 +2,6 @@
 $baseUrl = htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8');
 $safeEmail = htmlspecialchars($email ?? '', ENT_QUOTES, 'UTF-8');
 $safeError = $error ? htmlspecialchars($error, ENT_QUOTES, 'UTF-8') : '';
-$csrfToken = htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8');
 ?>
 
 <!doctype html>
@@ -36,7 +35,6 @@ $csrfToken = htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8'
             <?php endif; ?>
 
             <form class="login-form" action="<?= $baseUrl ?>/auth/login" method="post">
-                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
                 <div class="field email-field">
                     <label for="email">Email Address</label>
                     <input id="email" name="email" type="email" value="<?= $safeEmail ?>" placeholder="Enter your email" autocomplete="username" required autofocus>
