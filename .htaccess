@@ -1,5 +1,13 @@
+# Viết lại đường dẫn
 RewriteEngine On
 RewriteBase /library/
+# - !-f: yêu cầu không phải là một file có thật.
+# - !-d: yêu cầu không phải là một thư mục có thật.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
+# ^(.*)$	Lấy toàn bộ phần đường dẫn
+# index.php	Chuyển yêu cầu đến index.php
+# ?url=$1	Đưa đường dẫn đã lấy vào tham số url
+# QSA	Giữ lại các query string có sẵn
+# L	Dừng xử lý các RewriteRule tiếp theo
 RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]

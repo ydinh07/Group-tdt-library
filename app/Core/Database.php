@@ -5,6 +5,7 @@ class Database
     private static ?mysqli $conn = null;
     public static function get(): mysqli
     {
+        // Khi chưa kết nối thì mới thực hiện kết  nối
         if (self::$conn === null) {
             // Có lỗi SQL thì báo ngay, không im lặng
             mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
