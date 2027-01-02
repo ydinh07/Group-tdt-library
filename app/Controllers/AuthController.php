@@ -3,7 +3,7 @@ class AuthController extends Controller
 {
     public function login(): void
     {
-        if (!empty($_SESSION['user_id'])) {          // đã đăng nhập thì chuyển đi
+        if (!empty($_SESSION['user_id'])) {
             $this->redirectForRole($_SESSION['role'] ?? 'Member');
         }
 
@@ -14,29 +14,29 @@ class AuthController extends Controller
             $email    = trim((string) ($_POST['email'] ?? ''));
             $password = (string) ($_POST['password'] ?? '');
 
-            if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                $error = 'Vui lòng nhập địa chỉ email hợp lệ.';
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $error = 'Please enter a valid email address.';
             } elseif ($password === '') {
-                $error = 'Vui lòng nhập mật khẩu.';
+                $error = 'Please enter your password.';
             } else {
                 try {
                     $user = User::findByEmail($email);
 
                     if (!$user || (string) $user['password'] !== $password) {
-                        $error = 'Email hoặc mật khẩu không chính xác.';
+                        $error = 'Email or password is incorrect.';
                     } elseif (!(bool) $user['is_active']) {
-                        $error = 'Tài khoản của bạn đã bị vô hiệu hóa. Vui lòng liên hệ quản trị viên.';
+                        $error = 'Your account has been deactivated. Please contact an administrator.';
                     } else {
                         session_regenerate_id(true);
                         $_SESSION['user_id'] = (int) $user['user_id'];
-                        $_SESSION['name']    = $user['name'];
+                        $_SESSION['name']    = $user['name'] ?: $user['phone'];
                         $_SESSION['email']   = $user['email'];
                         $_SESSION['role']    = $user['role'];
                         $this->redirectForRole($user['role']);
                     }
                 } catch (Throwable $exception) {
                     error_log('Login failed: ' . $exception->getMessage());
-                    $error = 'Hiện chưa thể đăng nhập. Vui lòng thử lại sau.';
+                    $error = 'Unable to log in right now. Please try again later.';
                 }
             }
         }
@@ -46,13 +46,13 @@ class AuthController extends Controller
 
     public function logout(): void
     {
-        $_SESSION = [];          // xóa toàn bộ dữ liệu phiên
-        session_destroy();       // hủy phiên
+        $_SESSION = [];
+        session_destroy();
         $this->redirect('/auth/login');
     }
 
     private function redirectForRole(string $role): void
     {
-        $this->redirect($role === 'Admin' ? '/admin/dashboard' : '/member/account');
+        $this->redirect($role === 'Admin' ? '/admin/dashboard' : '/catalog');
     }
 }

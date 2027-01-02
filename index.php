@@ -1,4 +1,3 @@
-<!-- entry point -->
 <?php
 session_start();
 require_once __DIR__ . '/configs/configs.php';

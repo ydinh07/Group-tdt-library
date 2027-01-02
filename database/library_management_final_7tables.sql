@@ -211,3 +211,9 @@ CREATE TABLE IF NOT EXISTS reservations (
 -- KET THUC TAO CAU TRUC DATABASE (7 BANG)
 -- Du lieu mau (categories, Admin dau tien) nap bang file seed rieng.
 -- =============================================================
+
+ALTER TABLE users
+    MODIFY name VARCHAR(100) NULL,
+    ADD UNIQUE KEY uq_users_phone (phone);
+
+SHOW CREATE TABLE users;

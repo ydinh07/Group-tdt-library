@@ -1,0 +1,47 @@
+:root {
+    --page-sage: #eaf3e9;
+    --forest: #294d34;
+    --button-green: #497350;
+    --active-sage: #d5e8d5;
+}
+body { 
+    margin: 0; min-width: 1000px; 
+    color: var(--forest); background: var(--page-sage); 
+    font-family: "DM Sans", Arial, sans-serif; 
+}
+.app { 
+    display: flex; 
+    min-height: 100vh; 
+}
+.sidebar { 
+    display: flex; 
+    flex: 0 0 240px; 
+    flex-direction: column; 
+    padding: 24px 16px; 
+    background: #fff; 
+}
+.brand { 
+    margin-bottom: 28px; 
+    font-size: 22px; 
+    font-weight: 700; 
+}
+.sidebar nav { 
+    flex: 1; 
+}
+.sidebar a { 
+    display: flex; 
+    gap: 12px; 
+    align-items: center; 
+    margin-bottom: 6px; 
+    padding: 12px 14px; 
+    border-radius: 12px; 
+    color: var(--forest); 
+    text-decoration: none; 
+}
+.sidebar a:hover, .sidebar a.active { background: var(--active-sage); }
+.main { flex: 1; min-width: 0; padding: 24px 32px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.topbar h1 { margin: 0; font-size: 28px; font-weight: 700; }
+.content { padding: 24px; border-radius: 20px; background: #fff; }
+.btn-eloria { color: #fff; background: var(--button-green); border-radius: 12px; }
+.btn-eloria:hover { color: #fff; background: #3e6645; }
