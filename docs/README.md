@@ -1,4 +1,4 @@
-﻿# Eloria Library
+# Eloria Library
 
 Ứng dụng quản lý thư viện xây dựng bằng PHP thuần, MySQL/MariaDB, HTML, CSS và JavaScript thuần theo mô hình MVC.
 
@@ -11,11 +11,13 @@
 
 ## Chức năng theo use case
 
-**Admin:** đăng nhập/đăng xuất, tạo và quản lý tài khoản Member, quản lý đầu sách và bản sao, dashboard, lập phiếu mượn, xác nhận trả, theo dõi sách đang mượn và xử lý đặt trước.
+**Admin:** đăng nhập/đăng xuất, tạo và quản lý tài khoản Member và Admin, quản lý đầu sách và bản sao, dashboard, lập phiếu mượn, xác nhận trả, theo dõi sách đang mượn và xử lý đặt trước.
+
+**Khách:** tự đăng ký tài khoản Member.
 
 **Member:** đăng nhập/đăng xuất, tìm kiếm và xem chi tiết sách, đặt trước và quản lý đặt trước, xem tài khoản/lịch sử mượn/hạn trả, cập nhật thông tin cá nhân và đổi mật khẩu.
 
-Tài khoản Member được Admin tạo; không triển khai tự đăng ký nếu chưa có yêu cầu cập nhật use case.
+Khách tự đăng ký tài khoản Member chỉ bằng số điện thoại, email và mật khẩu, bổ sung thông tin trong hồ sơ sau; Admin tạo được tài khoản Member và Admin.
 
 ## Kiến trúc
 
