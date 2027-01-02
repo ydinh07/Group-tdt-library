@@ -1,0 +1,18 @@
+.auth-tab, .signup-prompt a { 
+    text-decoration: none; 
+}
+.signup-prompt a { 
+    color: inherit; font-weight: 700; 
+}
+.login-success { 
+    border-color: #b7d5b9; color: #294d34; background: #eaf3e9; 
+}
+.register-form { 
+    margin-top: 40px; 
+}
+.register-form .field + .field { 
+    margin-top: 24px; 
+}
+.field-error { 
+    display: block; margin-top: 4px; color: #873c34; 
+}

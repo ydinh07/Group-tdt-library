@@ -41,7 +41,61 @@ class AuthController extends Controller
             }
         }
 
-        $this->view('auth/login', ['error' => $error, 'email' => $email]);
+        // Thông báo đăng ký thành công, chỉ hiện một lần
+        $success = $_SESSION['success'] ?? null;
+        unset($_SESSION['success']);
+
+        $this->view('auth/login', ['error' => $error, 'email' => $email, 'success' => $success]);
+    }
+
+    // UC19: Khách tự đăng ký tài khoản Member
+    public function register(): void
+    {
+        if (!empty($_SESSION['user_id'])) {
+            $this->redirectForRole($_SESSION['role'] ?? 'Member');
+        }
+
+        $errors = [];
+        $phone = '';
+        $email = '';
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $phone    = trim((string) ($_POST['phone'] ?? ''));
+            $email    = trim((string) ($_POST['email'] ?? ''));
+            $password = (string) ($_POST['password'] ?? '');
+
+            if (!preg_match('/^0[0-9]{9}$/', $phone)) {
+                $errors['phone'] = 'Phone number must have 10 digits and start with 0.';
+            }
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 150) {
+                $errors['email'] = 'Please enter a valid email address.';
+            }
+            if (mb_strlen($password) < 8 || mb_strlen($password) > 255) {
+                $errors['password'] = 'Password must be 8 to 255 characters.';
+            }
+
+            if (!$errors) {
+                try {
+                    if (User::phoneExists($phone)) {
+                        $errors['phone'] = 'This phone number is already registered.';
+                    }
+                    if (User::findByEmail($email)) {
+                        $errors['email'] = 'This email is already registered.';
+                    }
+                    if (!$errors) {
+                        // Không lấy role từ form: Model luôn lưu Member
+                        User::createMember($phone, $email, $password);
+                        $_SESSION['success'] = 'Account created. Please log in.';
+                        $this->redirect('/auth/login');
+                    }
+                } catch (Throwable $exception) {
+                    error_log('Register failed: ' . $exception->getMessage());
+                    $errors['form'] = 'Unable to register right now. Please try again later.';
+                }
+            }
+        }
+
+        $this->view('auth/register', ['errors' => $errors, 'phone' => $phone, 'email' => $email]);
     }
 
     public function logout(): void

@@ -27,4 +27,27 @@ class User
         $stmt->close();
         return $user ?: null;
     }
+
+    // Kiểm tra số điện thoại đã được dùng chưa
+    public static function phoneExists(string $phone): bool
+    {
+        $stmt = Database::get()->prepare('SELECT 1 FROM users WHERE phone = ? LIMIT 1');
+        $stmt->bind_param('s', $phone);
+        $stmt->execute();
+        $exists = (bool) $stmt->get_result()->fetch_row();
+        $stmt->close();
+        return $exists;
+    }
+
+    // Tạo Member đang hoạt động; name để trống, bổ sung sau ở Profile
+    public static function createMember(string $phone, string $email, string $password): void
+    {
+        $stmt = Database::get()->prepare(
+            "INSERT INTO users (phone, email, password, role, is_active)
+             VALUES (?, ?, ?, 'Member', 1)"
+        );
+        $stmt->bind_param('sss', $phone, $email, $password);
+        $stmt->execute();
+        $stmt->close();
+    }
 }
